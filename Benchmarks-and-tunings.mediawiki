@@ -2,7 +2,7 @@
 Here are a few tips about robinhood benchmarking, indiscriminately:
 
 You can benchmark separately robinhood scanning speed and the database ingestion rate by buildin robinhood with specific flags.
-* to benchmark scans without being impacted by the DB, run ''./configure'' with '--enable-bench-scan'' option. 
+* to benchmark scans without being impacted by the DB, run ''./configure'' with ''--enable-bench-scan'' option. 
 The main tuning factor in this case is the ''fs_scan::nb_threads_scan'' parameter.
 
 
@@ -11,9 +11,7 @@ Run the benchmark as a scan. Robinhood will get template entries in
 the scan directory you provide to generate millions of randomized
 records to feed the DB.
 
-In this case, the main tunings are in the
-EntryProcessor block (threads per stage, DB performance strategies:
-batching, parallelizing...) and of course mysql tunings.
+In this case, the main tunings are in the ''EntryProcessor'' block (threads per stage, DB performance strategies: batching, parallelizing...) and of course mysql tunings.
 
 
 * to easily script your benchmarks, you can refer to environment variables in rbh config file, eg. ''nb_threads_scan = $SCAN_THREADS ;''
@@ -78,3 +76,10 @@ in [mysqld_safe] section:
 [http://mysqltuner.pl http://mysqltuner.pl]
 
 == Linux Tuning ==
+* check ulimit settings before starting robinhood, especially number of open files & file locks
+* set sysctl vfs_cache pressure for more aggressive reclaim of dentries & inodes
+
+=== Lustre Client Tuning ==
+On your lustre client, check mdc parameters: ''max_rpcs_in_flight'', 
+''lru_size'' & ''lru_max_age''. 
+FYI, its common to tune the lustre osc parameters but robinhood is more sensitive to mdc parameters
