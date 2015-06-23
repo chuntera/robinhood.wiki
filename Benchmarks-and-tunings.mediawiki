@@ -1,26 +1,24 @@
 = Robinhood Benchmark =
 Here are a few tips about robinhood benchmarking, indiscriminately:
 
-You can separately benchmark robinhood scanning speed and the database
-  ingestion rate by building robinhood with specific flags.
+You can benchmark separately robinhood scanning speed and the database ingestion rate by buildin robinhood with specific flags.
 
 * to benchmark scans without being impacted by the DB, run
    `./configure` with `--enable-bench-scan` option.
 
-The main tuning factor in this case is the `fs_scan::nb_threads_scan` parameter.
+The main tuning factor in this case is the `fs_scan::nb_threads_scan`
+parameter.
 
-* to benchmark DB ingestion, run `configure` with `--enable-bench-db`
-option.
+* to benchmark DB ingestion,  run `configure` with `--enable-bench-db` option. 
 
-Run the benchmark as a scan. Robinhood will get template
-entries in the scan directory you provide to generate millions of
-randomized records to feed the DB. 
-In this case, the main tunings are in the EntryProcessor block
-(threads per stage, DB performance strategies: batching,
-parallelizing...) and of course mysql tunings.
+Run the benchmark as a scan. Robinhood will get template entries in
+the scan directory you provide to generate millions of randomized
+records to feed the DB. 
+In this case, the main tunings are in the
+EntryProcessor block (threads per stage, DB performance strategies:
+batching, parallelizing...) and of course mysql tunings.
 
-* to easily script your benchmarks, you can refer to environment variables in rbh config file, eg.
-  `nb_threads_scan = $SCAN_THREADS ;`
+* to easily script your benchmarks, you can refer to environment variables in rbh config file, eg. `nb_threads_scan = $SCAN_THREADS ;`
 
 * Scanning and DB ingestion rate benchmark results are stated in [this
   presentation http://lustre.ornl.gov/ecosystem/documents/LustreEco2015-Leibovici.pdf]
@@ -38,11 +36,10 @@ parallelizing...) and of course mysql tunings.
 
 It is recommended to switch them off for initial scan.
 
-* If your scanning is limited by a single client RPC rate, you can
-  distribute it accross multiple clients.See [[Distributing scans]].
+* If your scanning is limited by a single client RPC rate, you can distribute it accross multiple clients. See [[Distributing scans]].
 
 
-== Mysql Performance Tuning ==
+== Mysql Tuning ==
 Here are classical tunings for mysql/mariadb:
 
 in [mysqld] section:
@@ -84,6 +81,6 @@ in [mysqld_safe] section:
     open-files-limit=2048
 
 * this script can help for DB tuning:
- [mysqltuner.pl http://mysqltuner.pl]
+ [http://mysqltuner.pl http://mysqltuner.pl]
 
-== Linux Performance Tuning ==
+== Linux Tuning ==
