@@ -79,7 +79,6 @@ in [mysqld_safe] section:
 * check ulimit settings before starting robinhood, especially number of open files & file locks
 * set sysctl vfs_cache pressure for more aggressive reclaim of dentries & inodes
 
-=== Lustre Client Tuning ==
-On your lustre client, check mdc parameters: ''max_rpcs_in_flight'', 
-''lru_size'' & ''lru_max_age''. 
+== Lustre Client Tuning ==
+* On your lustre client, check mdc parameters: ''max_rpcs_in_flight'', ''lru_size'' & ''lru_max_age''
 FYI, its common to tune the lustre osc parameters but robinhood is more sensitive to mdc parameters
